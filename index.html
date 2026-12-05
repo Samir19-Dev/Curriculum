@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículum | Samir Antonio Julio García</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-2: rgba(30, 41, 59, 0.82);
+      --card: rgba(255,255,255,0.08);
+      --text: #e5eefb;
+      --muted: #b6c3d6;
+      --line: rgba(255,255,255,0.12);
+      --accent: #38bdf8;
+      --accent-2: #0ea5e9;
+      --shadow: 0 24px 60px rgba(2, 8, 23, 0.38);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.12), transparent 28%),
+        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(2, 6, 23, 0.55);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #00111a;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+      align-items: center;
+    }
+
+    .download-btn {
+      border: 0;
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: #03131d;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 56px 0 26px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -100px -120px auto;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #b9ecff;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
+      line-height: 0.95;
+      margin: 0 0 14px;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03131d;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn:hover, .download-btn:hover { transform: translateY(-1px); }
+
+    .hero-side { display: grid; gap: 16px; align-content: start; }
+    .info-card, .stat-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+    }
+
+    .info-card { padding: 20px; }
+    .info-grid { display: grid; gap: 12px; }
+    .info-item small, .muted { color: var(--muted); }
+    .info-item strong { display: block; margin-top: 3px; font-size: 0.98rem; color: var(--text); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-card { padding: 18px; text-align: center; }
+    .stat-card h3 { margin: 0; font-size: 1.8rem; color: #d8f5ff; }
+    .stat-card p { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      padding: 26px 0 60px;
+    }
+
+    .section-card { padding: 24px; margin-bottom: 22px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-title h2 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .section-title span { color: var(--muted); font-size: 0.9rem; }
+
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item {
+      position: relative;
+      padding-left: 22px;
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56,189,248,0.12);
+    }
+
+    .timeline-item h3 { margin: 0 0 6px; font-size: 1rem; }
+    .timeline-meta { color: #cdeeff; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
+    .timeline-item p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 0.96rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      color: #def6ff;
+      font-size: 0.92rem;
+    }
+
+    .list-clean { display: grid; gap: 12px; color: var(--muted); }
+    .list-clean div {
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .footer { padding: 16px 0 40px; color: var(--muted); text-align: center; font-size: 0.92rem; }
+
+    @media (max-width: 960px) {
+      .hero-card, .main-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 20px, 1120px); }
+      .hero { padding-top: 28px; }
+      .hero-card, .section-card { padding: 20px; border-radius: 24px; }
+      h1 { font-size: 2.2rem; }
+      .subtitle { font-size: 1rem; }
+      .cta-row { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+      .nav,
+      .download-btn,
+      .btn-secondary,
+      .footer {
+        display: none !important;
+      }
+      .hero,
+      .main-grid {
+        padding: 0;
+      }
+      .container {
+        width: 100%;
+      }
+      .hero-card,
+      .section-card,
+      .info-card,
+      .stat-card {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        box-shadow: none;
+        color: #111827;
+      }
+      .subtitle,
+      .timeline-item p,
+      .list-clean,
+      .section-title span,
+      .info-item small,
+      .muted,
+      .stat-card p {
+        color: #4b5563 !important;
+      }
+      .tag {
+        color: #0f172a;
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+      }
+      .timeline-meta,
+      .stat-card h3,
+      .eyebrow,
+      .info-item strong,
+      h1,
+      .section-title h2,
+      .timeline-item h3 {
+        color: #111827 !important;
+      }
+      .eyebrow {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+      }
+      .main-grid,
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      a { color: #111827; text-decoration: none; }
+      @page { margin: 18mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">SJ</div>
+        <div>Samir Julio</div>
+      </div>
+      <div class="menu">
+        <a href="#perfil">Perfil</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#formacion">Formación</a>
+        <a href="#cursos">Cursos</a>
+        <button class="download-btn" onclick="window.print()">Descargar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Currículum web · Tecnología y soporte</div>
+          <h1>Samir Antonio<br>Julio García</h1>
+          <p class="subtitle">
+            Estudiante de Tecnología en Gestión de Sistemas Informáticos en la IUB y Tecnólogo en Análisis y
+            Desarrollo de Sistemas de Información (SENA). Construyo soluciones full-stack con Java, Spring Boot,
+            React y MySQL, con experiencia en soporte técnico, redes y atención al usuario.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:samirjulio28@gmail.com">Contactarme</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/samir-julio-05023425b/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="btn btn-secondary" onclick="window.print()">Guardar en PDF</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <h3>4+</h3>
+              <p>Experiencias laborales registradas.</p>
+            </div>
+            <div class="stat-card">
+              <h3>10+</h3>
+              <p>Cursos y certificaciones destacadas.</p>
+            </div>
+            <div class="stat-card">
+              <h3>2026</h3>
+              <p>Título técnico profesional en mantenimiento de sistemas informáticos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side" id="contacto">
+          <div class="info-card">
+            <div class="section-title">
+              <h2>Información personal</h2>
+            </div>
+            <div class="info-grid">
+              <div class="info-item"><small>Correo</small><strong>samirjulio28@gmail.com</strong></div>
+              <div class="info-item"><small>Ciudad</small><strong>Soledad, Atlántico</strong></div>
+              <div class="info-item"><small>LinkedIn</small><strong><a href="https://www.linkedin.com/in/samir-julio-05023425b/" target="_blank" rel="noopener">samir-julio</a></strong></div>
+              <div class="info-item"><small>GitHub</small><strong><a href="https://github.com/Samir19-Dev" target="_blank" rel="noopener">github.com/Samir19-Dev</a></strong></div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="section-title">
+              <h2>Fortalezas</h2>
+            </div>
+            <div class="tags">
+              <span class="tag">Resolución de problemas</span>
+              <span class="tag">Aprendizaje continuo</span>
+              <span class="tag">Trabajo en equipo</span>
+              <span class="tag">Orientación al usuario</span>
+              <span class="tag">Responsabilidad</span>
+              <span class="tag">Adaptabilidad</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div>
+        <div class="section-card" id="perfil">
+          <div class="section-title">
+            <h2>Perfil profesional</h2>
+            <span>Resumen</span>
+          </div>
+          <p class="subtitle" style="margin:0; max-width:100%;">
+            Estudiante de Tecnología en Gestión de Sistemas Informáticos en la IUB y Tecnólogo en Análisis y
+            Desarrollo de Sistemas de Información (SENA), con formación técnica en mantenimiento de sistemas
+            informáticos y TIC. Construyo soluciones full-stack con Java, Spring Boot, React y MySQL; tengo
+            experiencia en soporte técnico, redes, atención al usuario e instalación de fibra óptica. Me enfoco en
+            resolver problemas reales con tecnología, documentar el proceso y trabajar con criterio de calidad.
+          </p>
+        </div>
+
+        <div class="section-card" id="proyectos">
+          <div class="section-title">
+            <h2>Proyectos</h2>
+            <span>Evidencia</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Maintena · Plataforma de gestión de mantenimiento</h3>
+              <div class="timeline-meta">Java 21 · Spring Boot 3 · React 19 · MySQL · Docker</div>
+              <p>Órdenes de trabajo, activos, roles, JWT, auditoría y reportes. 131 pruebas automatizadas, ArchUnit, Testcontainers y CI. <a href="https://github.com/Samir19-Dev/maintena" target="_blank" rel="noopener" style="color:var(--accent)">Ver repositorio</a></p>
+            </div>
+            <div class="timeline-item">
+              <h3>Ecclesia · App Android de gestión de iglesias</h3>
+              <div class="timeline-meta">Kotlin · Jetpack Compose · MVVM · JWT</div>
+              <p>Miembros, eventos, pagos, cursos, certificados y sacramentos. Interfaz reactiva con estados de carga y error. <a href="https://github.com/Samir19-Dev/EcclesiaAndroid" target="_blank" rel="noopener" style="color:var(--accent)">Ver repositorio</a></p>
+            </div>
+            <div class="timeline-item">
+              <h3>Lunara Fashion Store · Tienda online estática</h3>
+              <div class="timeline-meta">HTML · CSS · JavaScript</div>
+              <p>Catálogo, filtros, búsqueda, carrito persistente y chatbot de atención. <a href="https://github.com/Samir19-Dev/lunara-fashion-store" target="_blank" rel="noopener" style="color:var(--accent)">Ver repositorio</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" id="experiencia">
+          <div class="section-title">
+            <h2>Experiencia laboral</h2>
+            <span>Trayectoria</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Auxiliar de instalación · JCA Ingeniería y Consultoría S.A.S.</h3>
+              <div class="timeline-meta">Jul 2025 – Sep 2025</div>
+              <p>Apoyo en instalaciones de fibra óptica y manejo de aplicativos TOA en procesos operativos.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Atención al usuario y caja · Centro de Recreación Turipaná</h3>
+              <div class="timeline-meta">May 2022 – Nov 2024</div>
+              <p>Atención a usuarios, entrega de información, apertura y cierre de caja.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Desarrollador y analista · NTT DATA Colombia S.A.S.</h3>
+              <div class="timeline-meta">May 2022 – Nov 2022</div>
+              <p>Análisis y desarrollo del proyecto asignado en etapa productiva.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Asistente de mantenimientos preventivos y correctivos · NILAND</h3>
+              <div class="timeline-meta">Dic 2017 – Jun 2018</div>
+              <p>Revisión, pruebas, ensamble, formateo, actualización y mantenimiento de equipos asignados.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" id="formacion">
+          <div class="section-title">
+            <h2>Formación académica</h2>
+            <span>Base educativa</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Tecnología en Gestión de Sistemas Informáticos</h3>
+              <div class="timeline-meta">Institución Universitaria de Barranquilla (IUB) · En curso</div>
+              <p>Programa profesional en curso, articulado con la formación técnica y tecnológica previa.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Técnico Profesional en Mantenimiento de Sistemas Informáticos</h3>
+              <div class="timeline-meta">Institución Universitaria de Barranquilla · 2026</div>
+              <p>Formación técnica laboral certificada con fecha de marzo de 2026.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Tecnólogo en Análisis y Desarrollo de Sistemas de Información (ADSI)</h3>
+              <div class="timeline-meta">SENA · 13/Dic/2022</div>
+              <p>Programa tecnológico culminado y certificado por el SENA.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Técnico Laboral en Sistemas de Cómputos</h3>
+              <div class="timeline-meta">Fundecor · 17/Nov/2017</div>
+              <p>Formación técnica laboral certificada.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Bachiller Técnico en TIC</h3>
+              <div class="timeline-meta">Colegio Técnico Metropolitano de Barranquilla · 03/Dic/2015</div>
+              <p>Educación media técnica con especialidad en tecnologías de la información y comunicación.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-card">
+          <div class="section-title">
+            <h2>Habilidades y áreas</h2>
+            <span>Enfoque</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Soporte técnico</span>
+            <span class="tag">Mantenimiento de equipos</span>
+            <span class="tag">Desarrollo web</span>
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">Analítica de datos</span>
+            <span class="tag">Redes</span>
+            <span class="tag">Ofimática</span>
+            <span class="tag">Bases de datos</span>
+            <span class="tag">Fibra óptica</span>
+          </div>
+        </div>
+
+        <div class="section-card" id="cursos">
+          <div class="section-title">
+            <h2>Cursos destacados</h2>
+            <span>Certificaciones</span>
+          </div>
+          <div class="list-clean">
+            <div>Mantenimiento preventivo y predictivo de equipos de cómputo · SENA · 80 horas.</div>
+            <div>Misión TIC 2022: Python, Java, Desarrollo de Software y Desarrollo Web · 800 horas en total.</div>
+            <div>Fundamentos en Analítica de Datos · DS4A Colombia · 90 horas.</div>
+            <div>Diplomado en Programación en Java · Universidad Tecnológica de Bolívar · 100 horas.</div>
+            <div>CCNA Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas · IUB · 70 horas.</div>
+            <div>Curso Desarrollo Web niveles 1, 2 y 3 · Catin · 80 horas.</div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <h2>Referencias</h2>
+            <span>Disponibles</span>
+          </div>
+          <div class="list-clean">
+            <div>Referencias laborales disponibles a solicitud.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+   Samir Antonio Julio García | Soledad, Atlántico | <a href="mailto:samirjulio28@gmail.com">samirjulio28@gmail.com</a> | <a href="https://www.linkedin.com/in/samir-julio-05023425b/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/Samir19-Dev" target="_blank" rel="noopener">github.com/Samir19-Dev</a>
+  </footer>
+</body>
+</html>
