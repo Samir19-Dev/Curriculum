@@ -8,13 +8,14 @@ Hoja de vida web y portafolio profesional.
 
 ## Perfil
 
-Estudiante de Tecnología en Gestión de Sistemas Informáticos en la IUB y Tecnólogo en Análisis y Desarrollo de Sistemas de Información (SENA). Experiencia en soporte técnico, mantenimiento de equipos, desarrollo, atención al usuario e instalación de fibra óptica.
+Desarrollador full-stack con formación técnica y tecnológica. Construyo aplicaciones con Java 21, Spring Boot 3, React 19 y MySQL, con pruebas automatizadas, Docker y CI. Tecnólogo en Análisis y Desarrollo de Sistemas de Información (SENA), Técnico Profesional en Sistemas Informáticos (IUB) y estudiante de Tecnología en Gestión de Sistemas Informáticos. Abierto a prácticas, primer empleo y proyectos freelance.
 
 ## Proyectos
 
 - [Maintena](https://github.com/Samir19-Dev/maintena) — Plataforma de gestión de mantenimiento con Spring Boot, React, MySQL y Docker.
 - [Ecclesia](https://github.com/Samir19-Dev/EcclesiaAndroid) — App Android de gestión de iglesias con Kotlin, Compose y MVVM.
 - [Lunara Fashion Store](https://github.com/Samir19-Dev/lunara-fashion-store) — Tienda online estática con HTML, CSS y JavaScript.
+- [Gestión Académica](https://github.com/Samir19-Dev/Gestion-Academica) — Sistema académico full-stack con React, Spring Boot, JWT y MySQL.
 
 ## Contacto
 
