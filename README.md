@@ -20,5 +20,5 @@ Desarrollador full-stack con formación técnica y tecnológica. Construyo aplic
 ## Contacto
 
 - GitHub: [Samir19-Dev](https://github.com/Samir19-Dev)
-- LinkedIn: [samir-julio](https://www.linkedin.com/in/samir-julio-05023425b/)
+- LinkedIn: [samir-antonio-julio-garcia](https://www.linkedin.com/in/samir-antonio-julio-garcia-05023425b/)
 - Correo: [samirjulio28@gmail.com](mailto:samirjulio28@gmail.com)
